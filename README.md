@@ -40,6 +40,21 @@ The backend uses a layered Spring Boot architecture: controllers expose web/API 
 
 Docker Compose defines the Spring Boot application, its PostgreSQL database, a separate PostgreSQL database for Keycloak, Keycloak, and Zipkin. Uploaded documents and Keycloak database data are stored in named Docker volumes. Thymeleaf/session authentication remains during this staged migration.
 
+### System context
+
+```mermaid
+flowchart TD
+    USERS[Students, companies, supervisors and administrators] --> SPA[React + TypeScript frontend]
+    SPA -->|OIDC Authorization Code + PKCE| IDP[Keycloak]
+    SPA -->|Authenticated API requests| API[Spring Boot application]
+    API --> DB[(PostgreSQL)]
+    API --> FILES[(Document upload volume)]
+    API --> TRACE[Zipkin tracing]
+    LEGACY[Thymeleaf/session UI during migration] --> API
+```
+
+The React client and backend are maintained in separate repositories. The backend remains authoritative for business rules, persistence and authorization. The diagram reflects the current staged migration: Keycloak OIDC integration is being introduced while the legacy server-rendered session flow remains.
+
 ## Prerequisites
 
 - JDK 21 (for running outside Docker)
