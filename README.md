@@ -38,6 +38,26 @@ The application uses a layered Spring Boot structure. Controllers handle web req
 
 Docker Compose defines the Spring Boot application, its PostgreSQL database, a separate PostgreSQL database for Keycloak, Keycloak, and Zipkin. Uploaded documents and Keycloak database data are stored in named Docker volumes. Thymeleaf/session authentication remains during this staged migration.
 
+### System architecture
+
+```mermaid
+flowchart TD
+    STUDENT[Student] --> WEB[Thymeleaf web application]
+    COMPANY[Company representative] --> WEB
+    SUPERVISOR[Supervisor] --> WEB
+    ADMIN[Administrator] --> WEB
+    WEB --> SECURITY[Spring Security / session authentication]
+    SECURITY --> CTRL[Spring MVC controllers]
+    CTRL --> SERVICE[Application services]
+    SERVICE --> REPO[Spring Data JPA repositories]
+    REPO --> DB[(Application PostgreSQL)]
+    SERVICE --> FILES[(Document volume)]
+    OIDC[Keycloak OIDC migration] -. staged integration .-> SECURITY
+    ZIPKIN[Zipkin tracing] -. telemetry .- SERVICE
+```
+
+The application currently retains the Thymeleaf/session workflow while Keycloak OIDC migration proceeds. PostgreSQL stores application records; uploaded documents are kept in the configured volume. The diagram describes the current staged architecture, not a completed OIDC cutover.
+
 ## Prerequisites
 
 - JDK 21 (for running outside Docker)
