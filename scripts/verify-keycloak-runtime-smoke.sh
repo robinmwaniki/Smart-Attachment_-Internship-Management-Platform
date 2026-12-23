@@ -54,7 +54,12 @@ wait_for_url() {
 }
 
 echo "Starting isolated PostgreSQL, Keycloak and API stack..."
-docker compose up --build --detach
+if ! docker compose up --build --detach; then
+  echo "Compose startup failed; collecting service diagnostics before cleanup." >&2
+  docker compose ps >&2 || true
+  docker compose logs --no-color --tail=160 keycloak keycloak-db >&2 || true
+  fail "Docker Compose stack failed to start"
+fi
 
 wait_for_url "http://localhost:8180/realms/smart-attachment/.well-known/openid-configuration" "Keycloak readiness and imported realm discovery" 90
 
