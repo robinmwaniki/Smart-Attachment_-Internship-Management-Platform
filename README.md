@@ -122,7 +122,7 @@ Springdoc OpenAPI is included for API documentation. Spring Boot Actuator is inc
 
 ## Keycloak local runtime verification
 
-The real Keycloak-backed runtime checks are still outstanding; mocked JWT tests do not prove JWKS retrieval or real token validation. Follow [docs/KEYCLOAK_LOCAL_VERIFICATION.md](docs/KEYCLOAK_LOCAL_VERIFICATION.md) before marking issue #20 complete.
+The Keycloak Runtime Smoke workflow starts an isolated Compose stack and verifies realm discovery, the public SPA client, PKCE S256, platform roles, and unauthenticated/malformed-token rejection. Browser login, real role-specific account linking and the remaining negative-token cases still require the local procedure in [docs/KEYCLOAK_LOCAL_VERIFICATION.md](docs/KEYCLOAK_LOCAL_VERIFICATION.md) before issue #20 can close.
 
 ## Current delivery status
 
