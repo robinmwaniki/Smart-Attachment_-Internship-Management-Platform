@@ -40,7 +40,7 @@ Mocked-token CI tests alone do not satisfy this runtime acceptance gate.
 
 ## Deferred / blocked
 
-- **Sentry (backend issue #26 and frontend issue #7):** waiting for test-project DSNs and secure CI source-map credentials. Before enabling it, validate event delivery and privacy scrubbing. Secrets must be stored in CI/environment configuration, never committed.
+- **Sentry (backend issue #26):** Spring Boot 4 SDK, optional DSN configuration, no-default-PII/request-body/tracing settings, and pre-send removal of request/user/extra/tag/breadcrumb metadata are implemented on the feature branch. Events containing email, bearer/JWT, Kenyan mobile or unusually long free-text messages are dropped. Live event delivery remains gated on a test-project DSN; frontend source-map upload remains gated on secure CI credentials.
 - **Caching (backend issue #28):** deferred until baseline metrics demonstrate a read-heavy, low-volatility candidate. Do not add Redis or cache mutable entity responses speculatively.
 - **Render deployment:** intentionally paused. Do not begin deployment preparation or merge deployment PRs until the user explicitly resumes that work.
 
@@ -57,6 +57,9 @@ Mocked-token CI tests alone do not satisfy this runtime acceptance gate.
 ## Latest change log
 
 ### 23 December 2026
+- Started backend issue #26: added the Sentry Spring Boot 4 SDK, optional DSN/environment/release configuration, Docker Compose environment pass-through and privacy callbacks.
+- Added tests for request/user/metadata removal, sensitive-message dropping and breadcrumb suppression. Existing Micrometer trace ID logging and Zipkin configuration remain unchanged; Sentry tracing and automatic log forwarding are disabled.
+- Live Sentry event delivery is not claimed because no test-project DSN was supplied.
 - Merged backend PR #52 (Spring Boot 4.2.1) and PR #53 (Trivy filesystem security scanning) into `develop` after successful Maven tests and Docker image builds.
 - Merged backend PR #55 (Springdoc OpenAPI 3.3.0) after successful Maven tests and Docker image builds.
 - Reopened Keycloak issue #20 for its outstanding real-runtime verification gate; mocked JWT tests do not satisfy this requirement.
