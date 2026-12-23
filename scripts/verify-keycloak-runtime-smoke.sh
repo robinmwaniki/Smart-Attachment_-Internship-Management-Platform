@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
+# Docker image tags cannot contain underscores; the repository directory name does.
+export COMPOSE_PROJECT_NAME=smart-attachment-ci
+
 : "\${POSTGRES_DB:=internship_db}"
 : "\${POSTGRES_USER:=internship_user}"
 : "\${POSTGRES_PASSWORD:=ci-only-db-password}"
