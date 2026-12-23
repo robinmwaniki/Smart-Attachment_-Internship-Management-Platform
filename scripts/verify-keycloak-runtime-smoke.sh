@@ -53,8 +53,7 @@ wait_for_url() {
 echo "Starting isolated PostgreSQL, Keycloak and API stack..."
 docker compose up --build --detach
 
-wait_for_url "http://localhost:8180/health/ready" "Keycloak readiness" 90
-wait_for_url "http://localhost:8180/realms/smart-attachment/.well-known/openid-configuration" "imported realm discovery" 30
+wait_for_url "http://localhost:8180/realms/smart-attachment/.well-known/openid-configuration" "Keycloak readiness and imported realm discovery" 90
 
 discovery="$(curl --fail --silent --show-error \
   http://localhost:8180/realms/smart-attachment/.well-known/openid-configuration)"
