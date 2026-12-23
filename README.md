@@ -4,7 +4,7 @@ A Spring Boot web application designed to digitize student attachment and intern
 
 > **Project status: IN PROGRESS.** This is an academic and portfolio project being developed toward a university, student and employer-facing attachment-management platform. Feature integration is active on `develop`; Render deployment is intentionally paused. It is not production-ready and must not be used with real student records until the remaining authentication, privacy, operational and end-to-end checks are completed.
 >
-> **Latest update — 19 November 2026:** application ownership/IDOR protections, database concurrency safeguards and outbound notification resilience have been merged into `develop`. Keycloak runtime verification and remaining observability work are still in progress or deferred.
+> **Latest update — 23 December 2026:** application ownership/IDOR protections, database concurrency safeguards, outbound notification resilience, Keycloak OIDC foundations, security scanning, Spring Boot 4.2.1 and Springdoc OpenAPI 3.3.0 have been merged into `develop`. Real Keycloak runtime verification and privacy-safe observability remain outstanding.
 
 ## Core workflows
 
@@ -20,12 +20,12 @@ A Spring Boot web application designed to digitize student attachment and intern
 ## Technology stack
 
 - Java 21
-- Spring Boot 4.1.0
+- Spring Boot 4.2.1
 - Spring MVC and Thymeleaf
 - Spring Security
 - Spring Data JPA / Hibernate
 - PostgreSQL 17
-- Keycloak OIDC identity provider (integration in progress)
+- Keycloak OIDC identity provider (integration implemented; real runtime verification remains outstanding)
 - Resilience4j circuit breakers and bulkheads for outbound email/SMS
 - Spring Security OAuth2 Resource Server
 - Spring Mail
@@ -130,7 +130,7 @@ The real Keycloak-backed runtime checks are still outstanding; mocked JWT tests 
 | Application ownership and IDOR protection | Completed | Subject-scoped application access and protected resume/status operations merged into `develop` |
 | Database integrity and concurrency | Completed | Unique student/internship application constraint and optimistic locking with integration tests |
 | Outbound notification resilience | Completed | SMTP/SMS circuit breakers, bulkheads, timeouts and controlled failure responses |
-| Keycloak OIDC | In progress | Runtime verification against the imported realm and full route authorization checks remain |
+| Keycloak OIDC | In progress | OIDC resource-server integration is merged; real runtime verification against the imported realm and full route authorization checks remain |
 | Sentry / observability hardening | Deferred | Requires a test-project DSN and end-to-end privacy validation |
 | Read caching | Deferred | Awaiting measured evidence of a safe read-heavy candidate |
 | Render deployment | Paused | Deployment is intentionally not part of the current workstream |
