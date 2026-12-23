@@ -2,8 +2,8 @@ package com.library.smart_internship.config;
 
 import io.sentry.Breadcrumb;
 import io.sentry.SentryEvent;
-import io.sentry.SentryException;
-import io.sentry.SentryMessage;
+import io.sentry.protocol.SentryException;
+import io.sentry.protocol.Message;
 import io.sentry.SentryOptions;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
