@@ -88,6 +88,9 @@ services:
       KEYCLOAK_ISSUER_URI: ${KEYCLOAK_ISSUER_URI}
       KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/smart-attachment/protocol/openid-connect/certs
       KEYCLOAK_API_AUDIENCE: ${KEYCLOAK_API_AUDIENCE:-smart-attachment-api}
+      SENTRY_DSN: ${SENTRY_DSN:-}
+      SENTRY_ENVIRONMENT: ${SENTRY_ENVIRONMENT:-local}
+      SENTRY_RELEASE: ${SENTRY_RELEASE:-}
     depends_on:
       db:
         condition: service_healthy
