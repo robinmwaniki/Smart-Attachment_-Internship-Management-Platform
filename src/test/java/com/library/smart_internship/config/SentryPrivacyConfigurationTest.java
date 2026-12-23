@@ -2,10 +2,10 @@ package com.library.smart_internship.config;
 
 import io.sentry.Breadcrumb;
 import io.sentry.Hint;
-import io.sentry.Request;
+import io.sentry.protocol.Request;
 import io.sentry.SentryEvent;
-import io.sentry.SentryMessage;
-import io.sentry.User;
+import io.sentry.protocol.Message;
+import io.sentry.protocol.User;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -19,7 +19,7 @@ class SentryPrivacyConfigurationTest {
 
     @Test
     void removesIdentityRequestMetadataExtrasTagsAndBreadcrumbs() {
-        SentryEvent event = new SentryEvent(null);
+        SentryEvent event = new SentryEvent();
         event.setUser(new User());
         event.setRequest(new Request());
         event.setExtras(Map.of("email", "student@example.com"));
@@ -40,7 +40,9 @@ class SentryPrivacyConfigurationTest {
     @Test
     void dropsEventsWhoseMessageContainsPersonalInformation() {
         SentryEvent event = new SentryEvent(null);
-        event.setMessage(new SentryMessage("Failed to process student@example.com"));
+        Message message = new Message();
+        message.setMessage("Failed to process student@example.com");
+        event.setMessage(message);
 
         assertNull(configuration.privacySafeBeforeSend().execute(event, new Hint()));
     }
