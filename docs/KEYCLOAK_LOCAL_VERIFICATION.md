@@ -5,6 +5,12 @@
 
 This runbook closes the gap between CI tests that mock JWT authentication and a real Keycloak-issued access token validated by the running Spring Security Resource Server. Do not mark issue #20 complete until the checks below have been performed against the local Compose stack.
 
+## Automated CI runtime smoke check
+
+The `Keycloak Runtime Smoke` workflow starts an isolated Docker Compose stack on GitHub Actions and verifies Keycloak readiness, imported realm discovery, the expected issuer, the public SPA client, Authorization Code + PKCE S256 configuration, all four realm roles, and HTTP 401 responses for missing and malformed API bearer tokens. It uses disposable CI-only credentials and destroys its containers and volumes after the run.
+
+This automated smoke check does **not** replace the remaining local browser login checks: it does not prove a human browser completed Authorization Code + PKCE, link a real student/company profile, or exercise all four role-specific account workflows. Keep issue #20 open until those checks and the invalid-signature/expiry/audience cases are completed.
+
 ## 1. Start the local stack
 
 From the backend repository root:

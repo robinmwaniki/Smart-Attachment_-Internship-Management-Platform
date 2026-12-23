@@ -55,7 +55,10 @@ services:
       keycloak-db:
         condition: service_healthy
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost:9000/health/ready || exit 1"]
+      # The minimal Keycloak image does not guarantee curl is installed.
+      # Probe the management listener with Bash; the smoke script separately
+      # verifies the actual OIDC readiness and realm discovery endpoint.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9000"]
       interval: 15s
       timeout: 5s
       retries: 20
@@ -63,7 +66,6 @@ services:
 
   zipkin:
     image: openzipkin/zipkin
-    container_name: smart-attachment-zipkin
     ports:
       - "9411:9411"
 

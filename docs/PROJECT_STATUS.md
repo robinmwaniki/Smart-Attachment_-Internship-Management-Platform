@@ -27,7 +27,7 @@ This remains an academic/portfolio project. It is not production-ready and must 
 
 ### Keycloak OIDC runtime verification — issue #20
 
-The local Compose topology and realm configuration are present, and the backend validates Keycloak-issued JWTs. The implementation foundation is merged, but issue #20 remains open until a real local runtime pass is completed:
+The local Compose topology and realm configuration are present, and the backend validates Keycloak-issued JWTs. Added a disposable GitHub Actions runtime smoke workflow that starts the Compose stack and checks Keycloak readiness, realm discovery/issuer, public SPA client PKCE settings, all four realm roles, and 401 responses for missing/malformed API tokens. The workflow does not replace browser Authorization Code + PKCE login or account-linking checks. Issue #20 remains open until those real local checks are completed:
 - Start the Compose stack and confirm Keycloak and its dedicated database become healthy.
 - Confirm the imported `smart-attachment` realm and public SPA client are available.
 - Obtain browser-issued tokens for each supported role.
@@ -57,6 +57,8 @@ Mocked-token CI tests alone do not satisfy this runtime acceptance gate.
 ## Latest change log
 
 ### 23 December 2026
+- Added a disposable Keycloak runtime smoke workflow for issue #20. It starts the full Compose stack, validates imported realm discovery and issuer, checks the public SPA client's Authorization Code + PKCE S256 configuration and four realm roles, and verifies the API returns 401 for missing/malformed bearer tokens.
+- The smoke workflow uses CI-only ephemeral credentials and removes its containers and volumes after execution. It does not claim real browser login, role-specific profile linking, or invalid-signature/expiry/audience verification.
 - Started backend issue #26: added the Sentry Spring Boot 4 SDK, optional DSN/environment/release configuration, Docker Compose environment pass-through and privacy callbacks.
 - Added tests for request/user/metadata removal, sensitive-message dropping and breadcrumb suppression. Existing Micrometer trace ID logging and Zipkin configuration remain unchanged; Sentry tracing and automatic log forwarding are disabled.
 - Live Sentry event delivery is not claimed because no test-project DSN was supplied.
