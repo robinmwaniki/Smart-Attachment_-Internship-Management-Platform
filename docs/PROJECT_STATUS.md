@@ -1,7 +1,7 @@
 # Project Status and Progress
 
 **Overall status: IN PROGRESS**  
-**Last updated: 19 November 2026**  
+**Last updated: 23 December 2026**  
 **Integration branch: `develop`**  
 **Deployment: PAUSED**
 
@@ -25,9 +25,9 @@ This remains an academic/portfolio project. It is not production-ready and must 
 
 ## In progress
 
-### Keycloak OIDC completion — issue #20
+### Keycloak OIDC runtime verification — issue #20
 
-The local Compose topology and realm configuration are present, and the backend validates Keycloak-issued JWTs. The remaining acceptance work is a real local runtime pass:
+The local Compose topology and realm configuration are present, and the backend validates Keycloak-issued JWTs. The implementation foundation is merged, but issue #20 remains open until a real local runtime pass is completed:
 - Start the Compose stack and confirm Keycloak and its dedicated database become healthy.
 - Confirm the imported `smart-attachment` realm and public SPA client are available.
 - Obtain browser-issued tokens for each supported role.
@@ -40,7 +40,7 @@ Mocked-token CI tests alone do not satisfy this runtime acceptance gate.
 
 ## Deferred / blocked
 
-- **Sentry (backend issue #26 and frontend issue #7):** waiting for a test-project DSN. Before enabling it, validate event delivery and privacy scrubbing. Secrets must be stored in CI/environment configuration, never committed.
+- **Sentry (backend issue #26 and frontend issue #7):** waiting for test-project DSNs and secure CI source-map credentials. Before enabling it, validate event delivery and privacy scrubbing. Secrets must be stored in CI/environment configuration, never committed.
 - **Caching (backend issue #28):** deferred until baseline metrics demonstrate a read-heavy, low-volatility candidate. Do not add Redis or cache mutable entity responses speculatively.
 - **Render deployment:** intentionally paused. Do not begin deployment preparation or merge deployment PRs until the user explicitly resumes that work.
 
@@ -55,6 +55,12 @@ Mocked-token CI tests alone do not satisfy this runtime acceptance gate.
 7. Never claim production readiness based only on a green build.
 
 ## Latest change log
+
+### 23 December 2026
+- Merged backend PR #52 (Spring Boot 4.2.1) and PR #53 (Trivy filesystem security scanning) into `develop` after successful Maven tests and Docker image builds.
+- Merged backend PR #55 (Springdoc OpenAPI 3.3.0) after successful Maven tests and Docker image builds.
+- Reopened Keycloak issue #20 for its outstanding real-runtime verification gate; mocked JWT tests do not satisfy this requirement.
+- Kept Sentry issue #26 deferred pending DSN and privacy validation.
 
 ### 19 November 2026
 - Closed backend issue #19 after merging authenticated-subject ownership checks for application workflows.
