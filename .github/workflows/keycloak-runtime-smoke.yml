@@ -1,0 +1,68 @@
+name: Keycloak Runtime Smoke
+
+on:
+  pull_request:
+    branches: [develop]
+    paths:
+      - "docker-compose.yml"
+      - "docker/keycloak/realm/**"
+      - "src/main/**"
+      - "src/test/**"
+      - "pom.xml"
+      - "Dockerfile"
+      - "scripts/verify-keycloak-runtime-smoke.sh"
+      - ".github/workflows/keycloak-runtime-smoke.yml"
+  push:
+    branches: [develop]
+    paths:
+      - "docker-compose.yml"
+      - "docker/keycloak/realm/**"
+      - "src/main/**"
+      - "src/test/**"
+      - "pom.xml"
+      - "Dockerfile"
+      - "scripts/verify-keycloak-runtime-smoke.sh"
+      - ".github/workflows/keycloak-runtime-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: keycloak-runtime-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  runtime-smoke:
+    name: Start Keycloak and verify OIDC configuration
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      POSTGRES_DB: internship_db
+      POSTGRES_USER: internship_user
+      POSTGRES_PASSWORD: ci-only-db-password
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/internship_db
+      SPRING_DATASOURCE_USERNAME: internship_user
+      SPRING_DATASOURCE_PASSWORD: ci-only-db-password
+      KEYCLOAK_DB_NAME: keycloak
+      KEYCLOAK_DB_USER: keycloak
+      KEYCLOAK_DB_PASSWORD: ci-only-keycloak-db-password
+      KEYCLOAK_ADMIN_USERNAME: ci-admin
+      KEYCLOAK_ADMIN_PASSWORD: ci-only-admin-password
+      KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/smart-attachment
+      KEYCLOAK_API_AUDIENCE: smart-attachment-api
+      SPRING_MAIL_HOST: localhost
+      SPRING_MAIL_PORT: "587"
+      SPRING_MAIL_USERNAME: ""
+      SPRING_MAIL_PASSWORD: ""
+      AFRICASTALKING_API_KEY: ""
+      AFRICASTALKING_USERNAME: sandbox
+      SENTRY_DSN: ""
+      SENTRY_ENVIRONMENT: ci
+      SENTRY_RELEASE: ""
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Verify Docker Compose runtime
+        run: bash scripts/verify-keycloak-runtime-smoke.sh
