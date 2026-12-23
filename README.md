@@ -116,7 +116,8 @@ Springdoc OpenAPI is included for API documentation. Spring Boot Actuator is inc
 - Existing Thymeleaf pages continue to use the legacy session login during migration. The custom application-issued JWT endpoint and filter have been removed.
 - Existing student/recruiter profiles are not rewritten. Their nullable, unique `keycloak_subject` column is populated only through `POST /api/account/link`, using a Keycloak access token with a verified email, the matching existing account password, and a matching realm role. Legacy `RECRUITER` profiles map to Keycloak `COMPANY` without changing the stored role.
 - Migrated application routes use the authenticated Keycloak subject for ownership decisions. Other API routes remain restricted until their authorization rules are migrated and verified; frontend route guards are not a security boundary.
-- Do not commit `.env`, database passwords, mail credentials, access tokens, or messaging-provider API keys.
+- Optional Sentry error monitoring uses `SENTRY_DSN`, `SENTRY_ENVIRONMENT` and `SENTRY_RELEASE`; leave the DSN empty to disable event delivery. The SDK disables default PII, request-body capture, tracing and automatic log forwarding. A pre-send privacy callback removes request/user/extra/tag/breadcrumb metadata and drops events whose messages contain email addresses, bearer tokens, JWTs, Kenyan mobile numbers or unusually long free text.
+- Do not commit `.env`, database passwords, mail credentials, Sentry DSNs, access tokens, or messaging-provider API keys.
 - Resume bytes are stored in PostgreSQL; database capacity and backups therefore include uploaded CV data.
 
 ## Keycloak local runtime verification
@@ -131,7 +132,7 @@ The real Keycloak-backed runtime checks are still outstanding; mocked JWT tests 
 | Database integrity and concurrency | Completed | Unique student/internship application constraint and optimistic locking with integration tests |
 | Outbound notification resilience | Completed | SMTP/SMS circuit breakers, bulkheads, timeouts and controlled failure responses |
 | Keycloak OIDC | In progress | OIDC resource-server integration is merged; real runtime verification against the imported realm and full route authorization checks remain |
-| Sentry / observability hardening | Deferred | Requires a test-project DSN and end-to-end privacy validation |
+| Sentry / observability hardening | Initial integration implemented | Optional Spring Boot 4 SDK, request/user metadata removal and privacy callbacks are implemented; live event delivery awaits a test-project DSN |
 | Read caching | Deferred | Awaiting measured evidence of a safe read-heavy candidate |
 | Render deployment | Paused | Deployment is intentionally not part of the current workstream |
 
