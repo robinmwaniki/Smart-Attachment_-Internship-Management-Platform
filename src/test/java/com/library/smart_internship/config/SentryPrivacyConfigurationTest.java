@@ -39,7 +39,7 @@ class SentryPrivacyConfigurationTest {
 
     @Test
     void dropsEventsWhoseMessageContainsPersonalInformation() {
-        SentryEvent event = new SentryEvent(null);
+        SentryEvent event = new SentryEvent();
         Message message = new Message();
         message.setMessage("Failed to process student@example.com");
         event.setMessage(message);
